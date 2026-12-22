@@ -1,0 +1,7 @@
+date,dataset,prompt_version,framework,variante,config,essai,duree_s,appels_outil,bon_argument,appels_rag,json_valide,nb_annoncees,precision,rappel,f1,element_ok,gravite_ok,bp_ok,exception
+2026-12-22T23:28:15,cisco,cisco-v1,langgraph,single,config01.cfg,1,68.2,1,True,0,True,3,1.0,0.75,0.86,,,,
+2026-12-22T23:29:34,cisco,cisco-v1,langgraph,single,config02.cfg,1,78.7,1,True,0,True,4,0.75,0.75,0.75,,,,
+2026-12-22T23:31:43,cisco,cisco-v1,crewai,single,config01.cfg,1,82.9,1,True,0,True,3,1.0,0.75,0.86,,,,
+2026-12-22T23:33:07,cisco,cisco-v1,crewai,single,config02.cfg,1,84.1,1,True,0,True,3,1.0,0.75,0.86,,,,
+2026-12-22T23:34:42,cisco,cisco-v1,llamaindex,single,config01.cfg,1,69.0,1,True,0,True,3,1.0,0.75,0.86,,,,
+2026-12-22T23:35:48,cisco,cisco-v1,llamaindex,single,config02.cfg,1,65.9,1,True,0,True,3,1.0,0.75,0.86,,,,
