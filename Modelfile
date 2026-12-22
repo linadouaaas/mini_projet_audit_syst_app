@@ -1,0 +1,5 @@
+# Mêmes paramètres pour les 3 frameworks. Créer avec : ollama create audit-model -f Modelfile
+FROM qwen3.5:9b
+PARAMETER temperature 0
+PARAMETER seed 42
+PARAMETER num_ctx 8192

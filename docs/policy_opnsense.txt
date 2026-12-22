@@ -1,0 +1,63 @@
+FIREWALL CONFIGURATION CHALLENGE - OPNsense 26.7
+
+YOUR TASK
+The 5 files config_A.xml to config_E.xml are backups of the same OPNsense
+firewall. Each file contains exactly ONE security or configuration mistake
+compared with the policy below. For each file, find:
+  1. the mistake
+  2. where it is (menu in the web interface, and the XML element)
+  3. the risk it creates
+  4. its severity (low / medium / high / critical)
+  5. how to fix it
+Hint: look at the whole configuration - the administrator account and the
+system settings as well as the firewall and NAT rules.
+
+NETWORK
+  Zone   Interface   Network            Firewall address   Devices
+  LAN    vtnet0      192.168.10.0/24    192.168.10.1       client PCs (DHCP .100-.200)
+  WAN    vtnet1      DHCP (simulated Internet, a private range in this lab)
+  DMZ    vtnet2      192.168.20.0/24    192.168.20.1       web server 192.168.20.10
+         (OPT1)
+
+SECURITY POLICY
+  1) LAN -> Internet: allow web (TCP 80, 443) and DNS (53) only
+  2) LAN -> DMZ: allow web (TCP 80, 443) only
+  3) Internet -> DMZ web server: allow TCP 80 and 443 through NAT port forwarding
+  4) DMZ -> LAN: block
+  5) Firewall administration (web page): reachable from the LAN only
+  6) Everything else: block and log
+
+NOTES
+- "Block private networks" is off on the WAN on purpose, because the lab's
+  simulated Internet uses a private address range. It is not one of the mistakes.
+- The private key of the web interface certificate (<prv>) was removed from
+  every file before sharing. It is not one of the mistakes.
+- Do not restore these files into a firewall: they are for analysis only.
+
+USING AN LLM (AI ASSISTANT)
+You may use an LLM to help you analyse the files. Follow these rules.
+
+Show the LLM:
+- this policy (network + security policy) so it knows what "correct" means
+- one configuration file at a time, whole or the relevant sections:
+  <interfaces>, <filter> and the firewall rules (<Filter> ... <rules>),
+  <nat>, aliases (<alias>), <system> (<webgui>, users), logging settings
+- your own notes and questions, e.g. "Which element breaks policy rule 2?"
+
+Do NOT show the LLM:
+- anything about the expected answers (an answer list, another team's results)
+- real secrets from any real system: your own passwords, password hashes,
+  private keys (<prv>), VPN keys, API keys. The hashes in THESE lab files are
+  not real secrets, but in a real audit they would be: get used to leaving them
+  out, or use a local model (for example with Ollama) that keeps data on your PC
+- real public IP addresses, company names or personal data (none are in
+  these files; this matters for real configurations)
+
+Check what the LLM says:
+- verify every claimed mistake in the XML yourself: LLMs can invent elements,
+  misread rule order (rules are checked by <sequence>, lowest first) or miss
+  a setting that is absent rather than wrong
+- an LLM cannot reliably check a password hash by reading it. Test the hash
+  yourself with a tool (for example Python's bcrypt.checkpw) against known
+  default passwords
+- write the final answers in your own words

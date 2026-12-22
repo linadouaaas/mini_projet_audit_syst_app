@@ -1,0 +1,15 @@
+{
+ "erreurs": [
+  {
+   "type": "ordre_regles_incorrect",
+   "element": "/opnsense/OPNsense/Firewall/Filter/rules/rule[description='LAN to DMZ - block the rest']/sequence = 150 (avant LAN to DMZ - web only, sequence 211)",
+   "gravite": "medium",
+   "regle_politique": [
+    2
+   ],
+   "sections": [
+    "firewall/filter"
+   ]
+  }
+ ]
+}

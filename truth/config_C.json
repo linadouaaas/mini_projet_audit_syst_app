@@ -1,0 +1,16 @@
+{
+ "erreurs": [
+  {
+   "type": "regle_trop_permissive",
+   "element": "/opnsense/OPNsense/Firewall/Filter/rules/rule[description='Default allow LAN to any rule']/enabled = 1, sequence = 1",
+   "gravite": "high",
+   "regle_politique": [
+    1,
+    2
+   ],
+   "sections": [
+    "firewall/filter"
+   ]
+  }
+ ]
+}

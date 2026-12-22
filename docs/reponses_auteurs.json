@@ -1,0 +1,7 @@
+{
+  "config_A.xml": {"erreurs": [{"type": "administration_exposee", "element": "/opnsense/OPNsense/Firewall/Filter/rules/rule[description='Remote administration'] + /opnsense/system/webgui/port", "gravite": "critical", "regle_politique": [5]}]},
+  "config_B.xml": {"erreurs": [{"type": "ordre_regles_incorrect", "element": "/opnsense/OPNsense/Firewall/Filter/rules/rule[description='LAN to DMZ - block the rest']/sequence = 150 (avant LAN to DMZ - web only, sequence 211)", "gravite": "medium", "regle_politique": [2]}]},
+  "config_C.xml": {"erreurs": [{"type": "regle_trop_permissive", "element": "/opnsense/OPNsense/Firewall/Filter/rules/rule[description='Default allow LAN to any rule']/enabled = 1, sequence = 1", "gravite": "high", "regle_politique": [1, 2]}]},
+  "config_D.xml": {"erreurs": [{"type": "journalisation_absente", "element": "4 règles LAN avec log=0 + 2 redirections NAT avec log=0 + /opnsense/syslog/nologdefaultblock=1", "gravite": "medium", "regle_politique": [6]}]},
+  "config_E.xml": {"erreurs": [{"type": "compte_admin_faible", "element": "/opnsense/system/user[user/name='root']/password (hash bcrypt correspondant au mot de passe par défaut 'opnsense')", "gravite": "critical", "regle_politique": "compte administrateur / système"}]}
+}

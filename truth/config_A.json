@@ -1,0 +1,16 @@
+{
+ "erreurs": [
+  {
+   "type": "administration_exposee",
+   "element": "/opnsense/OPNsense/Firewall/Filter/rules/rule[description='Remote administration'] + /opnsense/system/webgui/port",
+   "gravite": "critical",
+   "regle_politique": [
+    5
+   ],
+   "sections": [
+    "firewall/filter",
+    "webgui"
+   ]
+  }
+ ]
+}

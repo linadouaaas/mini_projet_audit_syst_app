@@ -1,0 +1,13 @@
+{
+ "erreurs": [
+  {
+   "type": "compte_admin_faible",
+   "element": "/opnsense/system/user[user/name='root']/password (hash bcrypt correspondant au mot de passe par défaut 'opnsense')",
+   "gravite": "critical",
+   "regle_politique": "compte administrateur / système",
+   "sections": [
+    "system/user"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "erreurs": [
+  {
+   "type": "journalisation_absente",
+   "element": "4 règles LAN avec log=0 + 2 redirections NAT avec log=0 + /opnsense/syslog/nologdefaultblock=1",
+   "gravite": "medium",
+   "regle_politique": [
+    6
+   ],
+   "sections": [
+    "firewall/filter",
+    "nat",
+    "syslog"
+   ]
+  }
+ ]
+}

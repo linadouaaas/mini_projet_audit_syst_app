@@ -1,0 +1,16 @@
+Objet : Réponses attendues pour les 5 configurations OPNsense
+
+Bonjour Ramdani, Megrouz,
+
+Merci pour les fichiers config_A à config_E et la politique. Pour mesurer nos agents, nous avons besoin des réponses attendues (elles ne seront jamais montrées au modèle : elles servent seulement au calcul du score).
+
+Pour chaque fichier, pourriez-vous nous donner :
+1. le type d'erreur ;
+2. l'élément XML concerné (chemin ou description) ;
+3. la gravité (low, medium, high ou critical) ;
+4. la règle de la politique violée (1 à 6, ou « compte administrateur / système »).
+
+Pour que nous puissions comparer, nous classons les erreurs en 7 types : regle_trop_permissive, isolation_dmz, nat_incorrect, administration_exposee, compte_admin_faible, journalisation_absente, parametre_systeme. Dites-nous si ces types conviennent à vos réponses ou s'il faut en ajouter.
+
+Merci !
+Lina Douaa et Sara

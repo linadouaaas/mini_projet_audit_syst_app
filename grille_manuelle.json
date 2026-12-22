@@ -1,0 +1,7 @@
+{
+  "_aide": "Notes de 0 à 5 à remplir à la main, avec une justification dans le rapport. Ne rien deviner : noter ce que vous avez vécu.",
+  "prise_en_main": {"langgraph": null, "crewai": null, "llamaindex": null},
+  "multi_agents":  {"langgraph": null, "crewai": null, "llamaindex": null},
+  "support_rag":   {"langgraph": null, "crewai": null, "llamaindex": null},
+  "traces":        {"langgraph": null, "crewai": null, "llamaindex": null}
+}
