@@ -119,3 +119,4 @@ date,dataset,prompt_version,framework,variante,config,essai,duree_s,appels_outil
 2026-12-23T14:58:44,opnsense,opnsense-v3,llamaindex,rag,config_E.xml,1,358.5,1,True,1,True,1,1.0,1.0,1.0,1.0,0.0,1.0,
 2026-12-23T15:03:36,opnsense,opnsense-v3,llamaindex,rag,config_E.xml,2,291.9,1,True,1,True,1,1.0,1.0,1.0,1.0,0.0,1.0,
 2026-12-23T15:08:30,opnsense,opnsense-v3,llamaindex,rag,config_E.xml,3,293.8,1,True,1,True,1,1.0,1.0,1.0,1.0,0.0,1.0,
+2026-12-23T20:16:21,opnsense,opnsense-v3,llamaindex,multi,config_A.xml,1,379.5,1,True,0,False,0,0,0,0,0.0,0.0,,

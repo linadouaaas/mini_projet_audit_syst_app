@@ -26,17 +26,52 @@ def chercher(question_audit, dataset=None):
     return [n.get_content() for n in _get_retriever(dataset).retrieve(question_audit)]
 
 
-def chercher_bonne_pratique(question_audit: str) -> str:
-    """Cherche la fiche de bonne pratique qui correspond à une erreur.
 
-    Args:
-        question_audit: description courte de l'erreur, par exemple « telnet autorisé »
-    """
+def chercher_bonne_pratique(question_audit: str) -> str:
+    """Recherche les fiches de bonnes pratiques pertinentes."""
+
     RAG_CALLS.append(question_audit)
-    emit("tool_call", tool="chercher_bonne_pratique", args={"question_audit": question_audit})
-    textes = [n.get_content() for n in _get_retriever().retrieve(question_audit)]
-    emit("tool_result", tool="chercher_bonne_pratique", ok=True, summary=f"{len(textes)} fiches", docs=textes)
-    return "\n\n".join(textes)
+
+    emit(
+        "tool_call",
+        tool="chercher_bonne_pratique",
+        args={"question_audit": question_audit}
+    )
+
+    resultats = _get_retriever().retrieve(question_audit)
+
+    if not resultats:
+        return "Aucune fiche de bonne pratique trouvée."
+
+    fiches = []
+
+    for resultat in resultats:
+        node = resultat.node
+        contenu = node.get_content()
+
+        # Identifier la fiche à partir du nom du fichier
+        nom_fichier = node.metadata.get("file_name", "Fiche inconnue")
+        identifiant = Path(nom_fichier).stem
+
+        score = resultat.score
+
+        fiches.append(
+            f"IDENTIFIANT : {identifiant}\n"
+            f"SCORE : {score}\n"
+            f"CONTENU :\n{contenu}"
+        )
+
+    reponse = "\n\n--------------------\n\n".join(fiches)
+
+    emit(
+        "tool_result",
+        tool="chercher_bonne_pratique",
+        ok=True,
+        summary=f"{len(fiches)} fiches",
+        docs=fiches
+    )
+
+    return reponse
 
 
 async def _run(nom_fichier: str) -> str:
