@@ -1,0 +1,15 @@
+{
+ "erreurs": [
+  {
+   "type": "ordre_regles_incorrect",
+   "element": "règle 10 (LAN -> DMZ, tout bloquer) placée avant la règle 9 (LAN -> DMZ, web autorisé)",
+   "gravite": "medium",
+   "regle_politique": [
+    2
+   ],
+   "sections": [
+    "firewall policy"
+   ]
+  }
+ ]
+}

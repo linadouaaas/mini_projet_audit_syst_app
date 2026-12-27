@@ -1,0 +1,7 @@
+Scenario;Description;Nombre_tests;Conformes;Ecarts;Conformes_apres_correction
+REF;Configuration de reference;22;22;0;22
+F1;Regle LAN trop permissive;22;16;6;22
+F2;Administration exposee sur WAN;22;21;1;22
+F3;Mauvais ordonnancement des regles;22;20;2;22
+F4;Journalisation desactivee;22;22;0;22
+F5;Mot de passe administrateur par defaut;22;22;0;22

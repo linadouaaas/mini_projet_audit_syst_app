@@ -1,0 +1,15 @@
+{
+ "erreurs": [
+  {
+   "type": "administration_exposee",
+   "element": "règle WAN pass TCP vers WAN address port 8443 depuis 192.168.122.1 (« F2- WAN administration exposure »)",
+   "gravite": "high",
+   "regle_politique": [
+    "P5"
+   ],
+   "sections": [
+    "filter"
+   ]
+  }
+ ]
+}

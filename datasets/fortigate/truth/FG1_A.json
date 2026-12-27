@@ -1,0 +1,18 @@
+{
+ "erreurs": [
+  {
+   "type": "journalisation_absente",
+   "element": "set logtraffic disable sur les règles 9 à 16, 9015 et 9016 (firewall policy)",
+   "gravite": [
+    "medium",
+    "high"
+   ],
+   "regle_politique": [
+    6
+   ],
+   "sections": [
+    "firewall policy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "erreurs": [
+  {
+   "type": "regle_trop_permissive",
+   "element": "règles 9090 (port7 -> port8) et 9091 (port7 -> port13) : all / all / ALL, accept, avant les règles de la politique",
+   "gravite": "high",
+   "regle_politique": [
+    1,
+    2
+   ],
+   "sections": [
+    "firewall policy"
+   ]
+  }
+ ]
+}

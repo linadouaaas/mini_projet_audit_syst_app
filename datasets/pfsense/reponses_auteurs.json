@@ -1,0 +1,8 @@
+{
+  "pfsense_01_reference.xml": {"erreurs": []},
+  "pfsense_F1_any_any.xml": {"erreurs": [{"type": "regle_trop_permissive", "element": "règle IPv4 « Default allow LAN to any rule » (interface LAN) réactivée, placée avant les règles restrictives", "gravite": "high", "sections": ["filter"]}]},
+  "pfsense_F2_admin_exposed.xml": {"erreurs": [{"type": "administration_exposee", "element": "règle WAN pass TCP vers WAN address port 8443 depuis 192.168.122.1 (« F2- WAN administration exposure »)", "gravite": "high", "regle_politique": ["P5"], "sections": ["filter"]}]},
+  "pfsense_F3_wrong_order.xml": {"erreurs": [{"type": "ordre_regles_incorrect", "element": "règle LAN « LAN to DMZ-Block the rest » placée avant « LAN to DMZ-Web only »", "regle_politique": ["P2"], "sections": ["filter"]}]},
+  "pfsense_F4_logging_disabled.xml": {"erreurs": [{"type": "journalisation_absente", "element": "élément <log/> absent des 6 règles personnalisées (WAN x2, LAN x4)", "sections": ["filter"]}]},
+  "pfsense_F5_default_password.xml": {"erreurs": [{"type": "compte_admin_faible", "element": "system/user admin : bcrypt-hash (REDACTED dans le fichier partagé)", "gravite": "high", "detectable": false, "sections": ["system/user", "user"]}]}
+}

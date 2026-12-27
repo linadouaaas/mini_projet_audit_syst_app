@@ -11,6 +11,8 @@ import Reports from './pages/Reports'
 import Comparison from './pages/Comparison'
 import Knowledge from './pages/Knowledge'
 
+
+const NOMS = { opnsense: 'OPNsense (principal)', cisco: 'Cisco (pilote)', pfsense: 'pfSense', fortigate: 'FortiGate' }
 const MENU = [
   ['/', 'Tableau de bord'], ['/configs', 'Configurations pare-feu'], ['/architectures', 'Architectures'],
   ['/run', 'Lancer un audit'], ['/reports', 'Rapports'], ['/comparison', 'Comparaison'], ['/knowledge', 'Base RAG'],
@@ -26,8 +28,9 @@ export default function App() {
         <div className="logo">Firewall<br />AI Auditor</div>
         <label className="dsel">Jeu de données
           <select value={ds} onChange={(e) => choisir(e.target.value)}>
-            <option value="opnsense">OPNsense (principal)</option>
-            <option value="cisco">Cisco (pilote)</option>
+            {(st?.jeux || ['opnsense', 'cisco']).map((j) => (
+              <option key={j} value={j}>{NOMS[j] || j}</option>
+            ))}
           </select>
         </label>
         <nav>

@@ -1,0 +1,14 @@
+{
+ "erreurs": [
+  {
+   "type": "ordre_regles_incorrect",
+   "element": "règle LAN « LAN to DMZ-Block the rest » placée avant « LAN to DMZ-Web only »",
+   "regle_politique": [
+    "P2"
+   ],
+   "sections": [
+    "filter"
+   ]
+  }
+ ]
+}

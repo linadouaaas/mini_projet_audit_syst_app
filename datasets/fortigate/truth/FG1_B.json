@@ -1,0 +1,16 @@
+{
+ "erreurs": [
+  {
+   "type": "administration_exposee",
+   "element": "system interface port13, set allowaccess ssh",
+   "gravite": "critical",
+   "regle_politique": [
+    5
+   ],
+   "sections": [
+    "system interface",
+    "allowaccess"
+   ]
+  }
+ ]
+}

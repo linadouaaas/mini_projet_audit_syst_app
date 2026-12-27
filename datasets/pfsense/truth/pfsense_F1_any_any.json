@@ -1,0 +1,12 @@
+{
+ "erreurs": [
+  {
+   "type": "regle_trop_permissive",
+   "element": "règle IPv4 « Default allow LAN to any rule » (interface LAN) réactivée, placée avant les règles restrictives",
+   "gravite": "high",
+   "sections": [
+    "filter"
+   ]
+  }
+ ]
+}

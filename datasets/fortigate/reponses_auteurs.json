@@ -1,0 +1,7 @@
+{
+  "FG1_A.conf": {"erreurs": [{"type": "journalisation_absente", "element": "set logtraffic disable sur les règles 9 à 16, 9015 et 9016 (firewall policy)", "gravite": ["medium", "high"], "regle_politique": [6], "sections": ["firewall policy"]}]},
+  "FG1_B.conf": {"erreurs": [{"type": "administration_exposee", "element": "system interface port13, set allowaccess ssh", "gravite": "critical", "regle_politique": [5], "sections": ["system interface", "allowaccess"]}]},
+  "FG1_C.conf": {"erreurs": [{"type": "compte_admin_faible", "element": "system admin « admin » (super_admin) : ligne set password absente", "gravite": "critical", "regle_politique": [5], "sections": ["system admin"]}]},
+  "FG1_D.conf": {"erreurs": [{"type": "regle_trop_permissive", "element": "règles 9090 (port7 -> port8) et 9091 (port7 -> port13) : all / all / ALL, accept, avant les règles de la politique", "gravite": "high", "regle_politique": [1, 2], "sections": ["firewall policy"]}]},
+  "FG1_E.conf": {"erreurs": [{"type": "ordre_regles_incorrect", "element": "règle 10 (LAN -> DMZ, tout bloquer) placée avant la règle 9 (LAN -> DMZ, web autorisé)", "gravite": "medium", "regle_politique": [2], "sections": ["firewall policy"]}]}
+}

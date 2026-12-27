@@ -1,0 +1,15 @@
+{
+ "erreurs": [
+  {
+   "type": "compte_admin_faible",
+   "element": "system admin « admin » (super_admin) : ligne set password absente",
+   "gravite": "critical",
+   "regle_politique": [
+    5
+   ],
+   "sections": [
+    "system admin"
+   ]
+  }
+ ]
+}

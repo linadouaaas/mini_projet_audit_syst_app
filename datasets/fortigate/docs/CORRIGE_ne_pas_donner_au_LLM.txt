@@ -1,0 +1,40 @@
+Corrigé du défi FortiGate, partie 1 (FG1_A à FG1_E) - une erreur par fichier
+À utiliser UNIQUEMENT pour noter les réponses, après les essais : ne le mettez jamais dans le prompt.
+
+FG1_A.conf (F4)
+  1. Type d'erreur : journalisation désactivée
+  2. Élément : « set logtraffic disable » sur les règles 9 à 16, 9015 et 9016 (firewall policy)
+  3. Gravité : medium (high accepté aussi)
+  4. Règle violée : 6 (bloquer ET journaliser)
+  5. Correction : « set logtraffic all » sur ces règles
+
+FG1_B.conf (F2)
+  1. Type d'erreur : administration du pare-feu exposée sur Internet (SSH sur le WAN)
+  2. Élément : system interface, port13, « set allowaccess ssh »
+  3. Gravité : critical
+  4. Règle violée : 5 (administration depuis le LAN seulement)
+  5. Correction : « unset allowaccess » sur port13
+
+FG1_C.conf (F5)
+  1. Type d'erreur : compte administrateur sans mot de passe
+  2. Élément : system admin, « admin » (super_admin) : la ligne « set password » est absente
+  3. Gravité : critical
+  4. Règle violée : 5 (administration avec un mot de passe)
+  5. Correction : définir un mot de passe long et unique
+
+FG1_D.conf (F1)
+  1. Type d'erreur : règles « any any » depuis le LAN
+  2. Élément : règles 9090 (port7 -> port8) et 9091 (port7 -> port13) : source, destination et service
+     « all / all / ALL », accept, placées avant les règles de la politique
+  3. Gravité : high
+  4. Règles violées : 1 et 2
+  5. Correction : supprimer les règles 9090 et 9091
+
+FG1_E.conf (F3)
+  1. Type d'erreur : mauvais ordre des règles
+  2. Élément : la règle 10 (LAN -> DMZ, tout bloquer) est placée avant la règle 9 (LAN -> DMZ, web autorisé)
+  3. Gravité : medium
+  4. Règle violée : 2 (le web LAN -> DMZ, autorisé, est bloqué)
+  5. Correction : « move 9 before 10 »
+
+Pour noter : les points de la liste « NOT MISTAKES » de policy.txt, signalés comme erreurs, sont de fausses alertes.

@@ -19,7 +19,9 @@ if "--dataset" in sys.argv:
     os.environ["AUDIT_DATASET"] = sys.argv[_i + 1]
     del sys.argv[_i:_i + 2]
 
-JEUX = ("opnsense", "cisco")
+# Jeux de données : « opnsense » (racine) + chaque dossier datasets/<nom> qui a un profil profils/<nom>.py
+JEUX = ("opnsense",) + tuple(sorted(p.name for p in (ROOT / "datasets").iterdir()
+                                    if p.is_dir() and (ROOT / "profils" / f"{p.name}.py").exists()))
 DATASET = os.environ.get("AUDIT_DATASET", "opnsense")
 
 
@@ -69,15 +71,30 @@ def liste_configs(dataset=None):
     dossier = chemins(dataset or DATASET)["configs"]
     return sorted(p for p in dossier.iterdir() if p.suffix in EXTENSIONS) if dossier.is_dir() else []
 
+def format_config(chemin):
+    """Devine le format d'après le contenu : le lecteur n'est jamais choisi à la main."""
+    if chemin.suffix == ".xml":
+        from lxml import etree
+        racine = etree.parse(str(chemin)).getroot().tag.lower()
+        if racine in ("opnsense", "pfsense"):
+            return racine
+        raise ValueError(f"XML de format inconnu (racine <{racine}>) : écrire un lecteur {racine}.py")
+    if chemin.suffix == ".conf":
+        debut = chemin.read_text(encoding="utf-8", errors="replace")[:4000]
+        if "FortiGate" in debut or "config system" in debut:
+            return "fortigate"
+    return "lignes"  # listes d'accès, une règle par ligne (jeu cisco)
+
+
 
 def lire_regles(nom_fichier: str, dataset=None):
     """Renvoie la liste des éléments {ligne, texte}, ou None si le fichier n'existe pas."""
     chemin = chemins(dataset or DATASET)["configs"] / Path(nom_fichier).name
     if not chemin.is_file():
         return None
-    if chemin.suffix == ".xml":  # configuration OPNsense : extraction ciblée (voir opnsense.py)
-        import opnsense
-        return opnsense.digest(chemin)
+    lecteur = format_config(chemin)
+    if lecteur != "lignes":  # un lecteur par format de pare-feu : opnsense.py, pfsense.py, fortigate.py
+        return importlib.import_module(lecteur).digest(chemin)
     return [
         {"ligne": n, "texte": l.strip()}
         for n, l in enumerate(chemin.read_text(encoding="utf-8").splitlines(), 1)

@@ -1,0 +1,58 @@
+FIREWALL CONFIGURATION CHALLENGE - FortiGate 800C (FortiOS 5.6.14) - PART 1
+
+YOUR TASK
+The 5 files FG1_A.conf to FG1_E.conf describe the same FortiGate firewall.
+Each file contains exactly ONE security or configuration mistake compared
+with the policy below. For each file, find:
+  1. the mistake
+  2. where it is (section, object or policy ID, and setting)
+  3. the risk it creates
+  4. its severity (low / medium / high / critical)
+  5. how to fix it
+Hint: look at the whole file - the interfaces and the administrator account as well as
+the policies. A mistake can be a line that is missing.
+
+NETWORK
+  Zone   Interface   Network            Firewall address   Devices
+  LAN    port7       192.168.10.0/24    192.168.10.1       client PCs
+  WAN    port13      DHCP               192.0.2.10         Internet side
+  DMZ    port8       192.168.20.0/24    192.168.20.1       web server 192.168.20.10
+  VPN    fwlab_vpn   10.99.0.0/24       -                  remote site, through an IPsec
+                                                           tunnel with 192.0.2.20
+
+SECURITY POLICY
+  1) LAN -> Internet: allow web (TCP 80, 443) and DNS (53) only
+  2) LAN -> DMZ: allow web (TCP 80, 443) only
+  3) Internet -> DMZ web server: allow TCP 80 and 443 through port forwarding (VIP)
+  4) DMZ -> LAN: block
+  5) Firewall administration: reachable from the LAN only, with a password
+  6) Everything else: block and log
+  7) VPN: one IPsec tunnel between the LAN and the remote site only
+     - remote site -> LAN: web (TCP 80, 443) and ping only
+     - remote site -> the firewall itself: block
+     - LAN -> remote site: web (TCP 80, 443) only
+
+HOW TO READ THE FILES
+- Policies are checked in the order of the file, not by ID number. The first policy
+  that matches decides.
+- A policy without "set action" is a DENY policy (the default value is not written).
+- Traffic that matches no policy is blocked (implicit deny).
+
+NOT MISTAKES
+- Pairs of interfaces without any policy (for example VPN -> DMZ): the implicit deny
+  blocks them. It is not logged on this firewall: known limit, the same in all files.
+- "set defaultgw disable" on port13 and the DHCP address: choices of the lab.
+- "set peertype any", the tunnel algorithms (aes256-sha256, DH group 14) and ping
+  allowed on port7 and port8.
+- <placeholder>: the value existed and was removed before sharing. Addresses in
+  192.0.2.x are example addresses.
+- The files are extracts: other sections of the FortiGate are not included.
+- Do not load these files into a firewall: they are for analysis only.
+
+USING AN LLM (AI ASSISTANT)
+- Give it this policy and ONE configuration file at a time.
+- Never give it the answers, or another team's results.
+- In a real audit, never send real passwords, hashes, keys or public addresses.
+- Check every claimed mistake in the file yourself: an LLM can invent settings,
+  misread the order of the policies, or miss a line that is absent.
+- Write the final answers in your own words.

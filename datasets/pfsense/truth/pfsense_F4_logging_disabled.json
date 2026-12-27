@@ -1,0 +1,11 @@
+{
+ "erreurs": [
+  {
+   "type": "journalisation_absente",
+   "element": "élément <log/> absent des 6 règles personnalisées (WAN x2, LAN x4)",
+   "sections": [
+    "filter"
+   ]
+  }
+ ]
+}
